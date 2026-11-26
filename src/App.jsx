@@ -4,6 +4,7 @@ import { PDFDocument } from "pdf-lib";
 import heic2any from "heic2any";
 import ThemeToggle from "./components/ThemeToggle";
 import InstallButton from "./components/InstallButton";
+import Footer from "./components/Footer";
 
 // ---- Page geometry, measured directly off the reference LaTeX output ----
 // US Letter, default `article` class (no geometry package) — 612 x 792 pt.
@@ -89,7 +90,7 @@ function Slot({ index, label, file, busy, onFile, onClear }) {
   const [hovering, setHovering] = useState(false);
 
   return (
-    <div className="flex-1 min-w-0">
+    <div className="flex min-h-0 min-w-0 flex-1 flex-col">
       <motion.div
         onClick={() => !busy && inputRef.current.click()}
         onPointerEnter={(e) => e.pointerType === "mouse" && setHovering(true)}
@@ -116,7 +117,7 @@ function Slot({ index, label, file, busy, onFile, onClear }) {
         }
         whileTap={{ scale: busy ? 1 : 0.97 }}
         transition={{ type: "spring", stiffness: 320, damping: 22 }}
-        className={`relative aspect-[4/3] rounded-2xl bg-[var(--paper-panel)] border border-[var(--line)] group overflow-hidden ${
+        className={`relative min-h-0 flex-1 rounded-2xl bg-[var(--paper-panel)] border border-[var(--line)] group overflow-hidden ${
           busy ? "cursor-wait" : "cursor-pointer"
         }`}
       >
@@ -193,7 +194,7 @@ function Slot({ index, label, file, busy, onFile, onClear }) {
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.9 }}
               transition={{ duration: 0.3, ease: "easeOut" }}
-              className="w-full h-full object-contain p-3"
+              className="w-full h-full object-contain p-2 sm:p-3"
             />
           ) : (
             <motion.div
@@ -203,6 +204,11 @@ function Slot({ index, label, file, busy, onFile, onClear }) {
               exit={{ opacity: 0 }}
               className="w-full h-full flex flex-col items-center justify-center text-[var(--ink-soft)]"
             >
+              <svg viewBox="0 0 24 24" className="mb-1 h-5 w-5 text-[var(--brass)] sm:h-6 sm:w-6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                <rect x="3" y="4" width="18" height="16" rx="3" />
+                <circle cx="9" cy="10" r="1.6" />
+                <path d="m21 16-5-5-8 8" />
+              </svg>
               <motion.span
                 animate={{ y: hovering ? [0, -4, 0] : 0 }}
                 transition={{
@@ -214,7 +220,7 @@ function Slot({ index, label, file, busy, onFile, onClear }) {
               >
                 {`0${index}`}
               </motion.span>
-              <span className="text-sm mt-1">Drop or click</span>
+              <span className="text-xs sm:text-sm mt-0.5">Drop or click</span>
               <span className="font-mono text-[10px] mt-1 text-[var(--ink-soft)]/70">
                 JPG · PNG · HEIC
               </span>
@@ -274,7 +280,7 @@ function Slot({ index, label, file, busy, onFile, onClear }) {
           )}
         </AnimatePresence>
       </motion.div>
-      <p className="font-mono text-[11px] uppercase tracking-widest text-[var(--ink-soft)] mt-2 text-center">
+      <p className="shrink-0 font-mono text-[10px] sm:text-[11px] uppercase tracking-widest text-[var(--ink-soft)] mt-1.5 text-center">
         {label}
       </p>
     </div>
@@ -300,13 +306,18 @@ function ProofSheet({ img1, img2 }) {
   const h2Pct = (lay.h2 / PAGE_H) * 100;
 
   return (
-    <div
-      className="mx-auto"
-      style={{ width: "min(100%, 240px)" }}
-    >
+    <div className="flex min-h-0 min-w-0 flex-1 flex-col items-center">
+      {/* the sheet is as tall as the cell allows (or as wide, whichever limit hits first), page ratio kept */}
       <div
-        className="relative overflow-hidden bg-white shadow-[0_1px_2px_rgba(0,0,0,0.08),0_8px_24px_-8px_rgba(0,0,0,0.5)] border border-[var(--line)] rounded-sm"
-        style={{ aspectRatio: `${PAGE_W} / ${PAGE_H}` }}
+        className="flex min-h-0 w-full flex-1 items-center justify-center"
+        style={{ containerType: "size" }}
+      >
+      <div
+        className="relative flex-none overflow-hidden bg-white shadow-[0_1px_2px_rgba(0,0,0,0.08),0_8px_24px_-8px_rgba(0,0,0,0.5)] border border-[var(--line)] rounded-sm"
+        style={{
+          aspectRatio: `${PAGE_W} / ${PAGE_H}`,
+          height: `min(100cqh, calc(100cqw * ${PAGE_H} / ${PAGE_W}))`,
+        }}
       >
         <div
           className="absolute bg-[var(--paper)]/70 outline outline-1 outline-dashed outline-[var(--line-hi)] flex items-center justify-center overflow-hidden"
@@ -363,7 +374,8 @@ function ProofSheet({ img1, img2 }) {
           )}
         </div>
       </div>
-      <p className="text-center font-mono text-[10px] tracking-widest text-[var(--ink-soft)] mt-3">
+      </div>
+      <p className="shrink-0 text-center font-mono text-[9px] sm:text-[10px] tracking-widest text-[var(--ink-soft)] mt-1.5">
         LETTER · 612 × 792 PT
       </p>
     </div>
@@ -475,36 +487,46 @@ export default function App() {
   const anyConverting = converting1 || converting2;
 
   return (
-    <div className="min-h-[100dvh] flex flex-col items-center px-3 min-[400px]:px-4 pt-16 sm:pt-20 pb-[max(2rem,env(safe-area-inset-bottom))]">
-      <div className="fixed z-20 flex items-center gap-2 top-[max(0.75rem,env(safe-area-inset-top))] right-[max(0.75rem,env(safe-area-inset-right))]">
-        <InstallButton />
-        <ThemeToggle />
-      </div>
-      <div className="w-full max-w-lg md:max-w-2xl">
+    <div className="h-[100dvh] w-full overflow-y-auto overflow-x-hidden">
+      <div className="mx-auto flex h-full min-h-[32rem] w-full max-w-4xl flex-col px-3 pt-[max(0.5rem,env(safe-area-inset-top))] pb-[max(0.5rem,env(safe-area-inset-bottom))] sm:px-6">
+        {/* top bar: brand + install + theme */}
+        <div className="flex h-10 shrink-0 items-center justify-between">
+          <div className="flex items-center gap-2">
+            <img src="/favicon.svg" alt="" className="h-7 w-7 rounded-lg" />
+            <span className="font-display text-xl uppercase leading-none tracking-wide text-[var(--ink)]">
+              A4 Maker
+            </span>
+          </div>
+          <div className="relative z-20 flex items-center gap-2">
+            <InstallButton />
+            <ThemeToggle />
+          </div>
+        </div>
+
         <motion.div
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="text-center mb-8 sm:mb-10"
+          className="shrink-0 pb-2 pt-1 text-center sm:pb-3"
         >
           <div lang="bn" className="font-bangla">
-            <p className="text-sm font-semibold text-[var(--gold)] mb-3">
+            <p className="mb-0.5 text-xs font-semibold text-[var(--gold)] sm:text-sm">
               এক পৃষ্ঠার PDF
             </p>
-            <h1 className="text-[var(--ink)] text-[1.6rem] leading-[1.35] font-bold min-[400px]:text-[1.85rem] sm:text-4xl md:text-[2.6rem]">
+            <h1 className="hero-title font-bold text-[var(--ink)]">
               আপনার NID, পাসপোর্ট ও লিগাল ডকুমেন্ট নিয়ে আসুন এক পৃষ্ঠায়
             </h1>
-            <p className="text-[var(--ink-soft)] text-sm sm:text-base mt-3 leading-relaxed">
+            <p className="hero-sub mx-auto mt-1.5 max-w-2xl text-[var(--ink-soft)]">
               দুইটা ছবি দিন, দুই পাশই বসে যাবে একটাই পেজে। স্ক্যানারে পেজ বড় হওয়া
               বা ২ পেজে ভেঙে যাওয়ার ঝামেলা নেই। সবকিছু আপনার ফোন বা কম্পিউটারেই
               হয়, কিছু আপলোড হয় না।
             </p>
           </div>
-          <div className="flex flex-wrap items-center justify-center gap-2 mt-4">
+          <div className="hero-chips flex flex-wrap items-center justify-center gap-2 mt-2.5">
             {["JPG", "PNG", "HEIC", "HEIF"].map((f) => (
               <span
                 key={f}
-                className="font-mono text-[10px] tracking-widest px-2 py-1 rounded-full border border-[var(--line-hi)] text-[var(--ink-soft)]"
+                className="font-mono text-[10px] tracking-widest px-2 py-0.5 rounded-full border border-[var(--line-hi)] text-[var(--ink-soft)]"
               >
                 {f}
               </span>
@@ -516,51 +538,47 @@ export default function App() {
           initial={{ opacity: 0, y: 20, scale: 0.98 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 0.5, delay: 0.1 }}
-          className="bg-[var(--paper-panel)] border border-[var(--line)] rounded-2xl p-4 min-[400px]:p-5 sm:p-6 md:p-8 shadow-[var(--panel-shadow)]"
+          className="flex min-h-0 flex-1 flex-col bg-[var(--paper-panel)] border border-[var(--line)] rounded-2xl p-3 sm:p-5 shadow-[var(--panel-shadow)]"
         >
           {/* step indicator */}
-          <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 mb-6 font-mono text-[10px] tracking-widest uppercase">
-            <span
-              className={
-                img1 ? "text-[var(--brass)]" : "text-[var(--ink-soft)]"
-              }
-            >
+          <div className="mb-2 flex shrink-0 flex-wrap items-center justify-center gap-x-3 gap-y-1 font-mono text-[10px] tracking-widest uppercase sm:mb-3">
+            <span className={img1 ? "text-[var(--brass)]" : "text-[var(--ink-soft)]"}>
               1 · Upload
             </span>
             <span className="text-[var(--line-hi)]">—</span>
-            <span
-              className={
-                bothReady ? "text-[var(--brass)]" : "text-[var(--ink-soft)]"
-              }
-            >
+            <span className={bothReady ? "text-[var(--brass)]" : "text-[var(--ink-soft)]"}>
               2 · Preview
             </span>
             <span className="text-[var(--line-hi)]">—</span>
             <span className="text-[var(--ink-soft)]">3 · Export</span>
           </div>
 
-          <div className="flex flex-col sm:flex-row gap-4 sm:gap-5">
-            <Slot
-              index={1}
-              label="Image 1"
-              file={img1}
-              busy={converting1}
-              onFile={(f) => handleFile(1, f)}
-              onClear={() => setImg1(null)}
-            />
-            <Slot
-              index={2}
-              label="Image 2"
-              file={img2}
-              busy={converting2}
-              onFile={(f) => handleFile(2, f)}
-              onClear={() => setImg2(null)}
-            />
+          {/* work area: fills whatever height is left. Phone: two slots on top, sheet below. Wider: slots stacked left, sheet right. */}
+          <div className="grid min-h-0 flex-1 grid-cols-2 grid-rows-[minmax(0,2fr)_minmax(0,3fr)] gap-x-3 gap-y-2 sm:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] sm:grid-rows-[minmax(0,1fr)_minmax(0,1fr)] sm:gap-x-6 sm:gap-y-3">
+            <div className="flex min-h-0 min-w-0 flex-col sm:col-start-1 sm:row-start-1">
+              <Slot
+                index={1}
+                label="Image 1"
+                file={img1}
+                busy={converting1}
+                onFile={(f) => handleFile(1, f)}
+                onClear={() => setImg1(null)}
+              />
+            </div>
+            <div className="flex min-h-0 min-w-0 flex-col sm:col-start-1 sm:row-start-2">
+              <Slot
+                index={2}
+                label="Image 2"
+                file={img2}
+                busy={converting2}
+                onFile={(f) => handleFile(2, f)}
+                onClear={() => setImg2(null)}
+              />
+            </div>
+            <div className="col-span-2 flex min-h-0 min-w-0 flex-col sm:col-span-1 sm:col-start-2 sm:row-span-2 sm:row-start-1">
+              <ProofSheet img1={img1} img2={img2} />
+            </div>
           </div>
-
-          <div className="my-6 sm:my-8 h-px bg-[var(--line)]" />
-
-          <ProofSheet img1={img1} img2={img2} />
 
           <AnimatePresence>
             {error && (
@@ -568,14 +586,14 @@ export default function App() {
                 initial={{ opacity: 0, y: -6 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -6 }}
-                className="mt-6 text-sm text-center text-[var(--danger)] bg-[var(--danger)]/10 border border-[var(--danger)]/40 rounded-lg px-3 py-2"
+                className="mt-2 shrink-0 text-xs text-center text-[var(--danger)] bg-[var(--danger)]/10 border border-[var(--danger)]/40 rounded-lg px-3 py-1.5"
               >
                 {error}
               </motion.p>
             )}
           </AnimatePresence>
 
-          <div className="mt-8 flex justify-center">
+          <div className="mt-3 flex shrink-0 justify-center">
             <motion.button
               onClick={generatePDF}
               disabled={busy || anyConverting}
@@ -584,7 +602,7 @@ export default function App() {
                 boxShadow: "0 6px 28px rgba(22,163,74,0.5)",
               }}
               whileTap={{ scale: busy || anyConverting ? 1 : 0.96 }}
-              className="font-mono text-xs tracking-widest uppercase bg-gradient-to-r from-[var(--brass-dark)] to-[var(--brass)] disabled:opacity-40 disabled:cursor-not-allowed text-white px-8 py-3.5 rounded-xl transition-colors w-full min-[400px]:w-auto"
+              className="font-mono text-xs tracking-widest uppercase bg-gradient-to-r from-[var(--brass-dark)] to-[var(--brass)] disabled:opacity-40 disabled:cursor-not-allowed text-white px-8 py-3 rounded-xl transition-colors w-full sm:w-auto"
             >
               {busy ? (
                 <span className="inline-flex items-center gap-2">
@@ -602,16 +620,20 @@ export default function App() {
               ) : anyConverting ? (
                 "Converting…"
               ) : (
-                "Export PDF"
+                <span className="inline-flex items-center justify-center gap-2">
+                  <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                    <path d="M12 3v12" />
+                    <path d="m7 11 5 5 5-5" />
+                    <path d="M5 20h14" />
+                  </svg>
+                  Export PDF
+                </span>
               )}
             </motion.button>
           </div>
         </motion.div>
 
-        <p className="text-center font-mono text-[11px] text-[var(--ink-soft)] mt-6">
-          No upload, no server — the PDF is built and converted locally on your
-          device.
-        </p>
+        <Footer />
       </div>
     </div>
   );

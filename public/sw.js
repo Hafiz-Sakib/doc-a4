@@ -1,14 +1,15 @@
-/* Proof Sheet service worker: makes the app installable and usable offline.
+/* A4 Maker service worker: makes the app installable and usable offline.
    - On install it caches the app shell (index.html + the hashed JS/CSS it references).
    - Pages: network first, falling back to the cached shell when offline.
    - Same-origin files and Google Fonts: cached after first use, refreshed in the background.
    Bump VERSION to force every device to drop old caches. */
-const VERSION = "v1";
-const CACHE = `proof-sheet-${VERSION}`;
+const VERSION = "v2";
+const CACHE = `a4-maker-${VERSION}`;
 const CORE = [
   "/",
   "/manifest.webmanifest",
   "/favicon.ico",
+  "/favicon.svg",
   "/favicon-32x32.png",
   "/apple-touch-icon.png",
   "/android-chrome-192x192.png",
@@ -38,7 +39,7 @@ self.addEventListener("activate", (event) => {
     (async () => {
       const keys = await caches.keys();
       await Promise.all(
-        keys.filter((k) => k.startsWith("proof-sheet-") && k !== CACHE).map((k) => caches.delete(k)),
+        keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)),
       );
       await self.clients.claim();
     })(),

@@ -1,6 +1,6 @@
 {
-  "name": "Proof Sheet — এক পৃষ্ঠায় NID/পাসপোর্ট",
-  "short_name": "Proof Sheet",
+  "name": "A4 Maker",
+  "short_name": "A4 Maker",
   "description": "NID, পাসপোর্টসহ লিগাল ডকুমেন্টের দুইটা ছবি এক পৃষ্ঠার PDF-এ বানান। সবকিছু আপনার ডিভাইসেই হয়।",
   "start_url": "/?source=pwa",
   "scope": "/",
@@ -47,6 +47,12 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
     }
   ],
   "id": "/",

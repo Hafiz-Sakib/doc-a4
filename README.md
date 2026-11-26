@@ -1,8 +1,8 @@
-# Proof Sheet — Two Images, One Page PDF
+# A4 Maker — Two Images, One Page PDF
 
 > Drop two photos (NID front/back, passport pages, certificates, any ID-style scan) and get **one single-page PDF** with both images stacked neatly. Runs 100% in your browser — nothing is uploaded anywhere.
 
-**Live:** <https://a4-sakib.vercel.app> · **Repo:** <https://github.com/Hafiz-Sakib/doc-a4>
+**Live:** <https://a4-doc.vercel.app/> · **Repo:** <https://github.com/Hafiz-Sakib/doc-a4> · **Author:** <https://hsakib.vercel.app/>
 
 ---
 
@@ -24,8 +24,10 @@
 - **Always one page** — images are placed at full text width; if the pair is too tall for one page, both are scaled down together (aspect ratio kept) so nothing is cut off or pushed to a second page.
 - **Real PDF export** — built with `pdf-lib`; the original JPEG/PNG bytes are embedded, not re-compressed.
 - **Day / Night mode** — animated switch with a circular reveal that grows from the toggle; your choice is remembered.
-- **Responsive** — phone, tablet and desktop layouts; safe-area aware on notched phones.
-- **Installable PWA** — an **ইনস্টল** button next to the day/night toggle installs it on your phone or desktop; works offline after the first visit.
+- **One screen, no scrolling** — the whole UI fits the viewport on PC, tablet and phone (see *Layout* below); safe-area aware on notched phones.
+- **App icon** — a custom A4-sheet + two-photos icon used for the favicon (SVG + ICO + PNG), Apple touch icon and the PWA icons (normal + maskable).
+- **Slim footer** — "Built with ❤️ by Mohammad Hafizur Rahman Sakib" credit (plus an on-device note on wider screens) linking to <https://hsakib.vercel.app/>.
+- **Installable PWA** — named **A4 Maker** on the home screen; an **ইনস্টল** button next to the day/night toggle installs it on your phone or desktop; works offline after the first visit.
 - **Bangla-first header** — the intro copy is in Bangla (Hind Siliguri font).
 - **Private** — no server, no upload, no tracking.
 
@@ -63,6 +65,17 @@ Image heights follow each image's own aspect ratio: `height = 343.72 × h / w`.
 
 ---
 
+## Layout (fits one screen)
+
+- `App.jsx` root is `100dvh` with a flex column: top bar → heading → panel (`flex-1 min-h-0`) → footer. Nothing is taller than the viewport.
+- **Wide screens (≥ 640 px):** the two upload slots are stacked on the left and the page preview sits on the right, mirroring how the images stack on the sheet.
+- **Phones:** the two slots sit side by side on top, the page preview fills the space below, and **Export PDF** is full width.
+- The preview sheet is sized with CSS container-query units (`cqh` / `cqw`), so it always takes the largest size that fits its cell while keeping the page ratio.
+- Heading text scales with both viewport width **and** height (`.hero-title`, `.hero-sub` in `index.css`); on short screens the format chips (< 800 px tall) and the sub-heading (< 640 px tall) are hidden to make room.
+- Only on very short windows (e.g. a phone in landscape, under ~512 px tall) does the page fall back to a normal scroll rather than crushing the UI. Adjust with `min-h-[32rem]` in `App.jsx`.
+
+---
+
 ## Day / Night mode
 
 - The toggle sits top-right. The page starts in **day mode**; only an explicit choice switches to night, and it is saved in `localStorage` (`a4-theme`).
@@ -81,7 +94,7 @@ Tune the timing in one place: `SWITCH_MS` in `src/theme.js`.
 - **iPhone / iPad (Safari):** Apple has no install prompt, so the same button shows the steps: **Share → Add to Home Screen → Add**.
 - The button hides itself once the app is installed (or when the browser cannot install it).
 - **Offline:** `public/sw.js` caches the app shell and fonts on the first visit, so the app opens without internet. Pages are fetched fresh when online. Bump `VERSION` in `sw.js` to force devices to refresh their cache.
-- **Manifest** (`public/manifest.webmanifest`): Bangla description, `standalone` display, normal + **maskable** icons (`maskable-192x192.png`, `maskable-512x512.png`) so Android crops the icon cleanly.
+- **Manifest** (`public/manifest.webmanifest`): name / short name **A4 Maker**, Bangla description, `standalone` display, normal + **maskable** icons (`maskable-192x192.png`, `maskable-512x512.png`) so Android crops the icon cleanly.
 - The service worker only registers in production builds (`npm run build` / `npm run preview`), not in `npm run dev`. PWA install needs HTTPS (Vercel provides it) or `localhost`.
 
 ---
@@ -104,11 +117,14 @@ Tune the timing in one place: `SWITCH_MS` in `src/theme.js`.
 
 ```
 doc-a4/
-├─ public/                    # favicons, PWA icons (incl. maskable), manifest.webmanifest, sw.js
+├─ public/                    # favicon.svg/.ico/.png, PWA icons (incl. maskable), manifest.webmanifest, sw.js
+├─ scripts/
+│  └─ generate-icons.py       # regenerates every icon (Pillow + numpy)
 ├─ src/
 │  ├─ components/
 │  │  ├─ ThemeToggle.jsx      # animated day/night switch
-│  │  └─ InstallButton.jsx    # PWA install button (native prompt / iOS steps)
+│  │  ├─ InstallButton.jsx    # PWA install button (native prompt / iOS steps)
+│  │  └─ Footer.jsx           # slim footer with author link
 │  ├─ App.jsx                 # slots, proof-sheet preview, layout fit, PDF export
 │  ├─ theme.js                # theme state, persistence, view-transition logic
 │  ├─ pwa.js                  # install-prompt capture + service-worker registration
@@ -117,6 +133,15 @@ doc-a4/
 ├─ index.html                 # meta, fonts, no-flash theme script
 └─ vite.config.js
 ```
+
+---
+
+## Icons
+
+All icons come from one design (navy→green gradient, white A4 sheet with two photo frames, gold "A4" badge).
+
+- `public/favicon.svg` is hand-written SVG; the PNG/ICO files are produced by `python3 scripts/generate-icons.py`.
+- `android-chrome-*` are the regular PWA icons, `maskable-*` have extra padding so Android's circle/squircle crop never cuts the artwork, `apple-touch-icon.png` is for iOS.
 
 ---
 
@@ -166,4 +191,4 @@ It is a static site — deploy `dist/` anywhere (Vercel, Netlify, GitHub Pages).
 
 ## Credits
 
-Built by [Hafiz Sakib](https://hafizsakib.vercel.app/). The day/night switching animation and timing are adapted from the motionBreaw portfolio project.
+Built by [Mohammad Hafizur Rahman Sakib](https://hsakib.vercel.app/). The day/night switching animation and timing, and the footer idea, are adapted from the motionBrew portfolio project.

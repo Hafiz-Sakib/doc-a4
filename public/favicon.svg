@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#04263e"/>
+      <stop offset="1" stop-color="#16a34a"/>
+    </linearGradient>
+    <clipPath id="f1"><rect x="171" y="156" width="170" height="96" rx="12"/></clipPath>
+    <clipPath id="f2"><rect x="171" y="268" width="170" height="96" rx="12"/></clipPath>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#g)"/>
+  <path d="M161 96h152l56 56v246a18 18 0 0 1-18 18H161a18 18 0 0 1-18-18V114a18 18 0 0 1 18-18z" fill="#fff"/>
+  <path d="M313 96l56 56h-56z" fill="#cbe4d6"/>
+  <g clip-path="url(#f1)">
+    <rect x="171" y="156" width="170" height="96" fill="#d6eee0"/>
+    <circle cx="208" cy="181" r="10" fill="#f4c542"/>
+    <path d="M171 252v-21l48-45 38 41 31-36 53 41v20z" fill="#16a34a"/>
+  </g>
+  <g clip-path="url(#f2)">
+    <rect x="171" y="268" width="170" height="96" fill="#d6eee0"/>
+    <circle cx="208" cy="293" r="10" fill="#f4c542"/>
+    <path d="M171 364v-21l48-45 38 41 31-36 53 41v20z" fill="#16a34a"/>
+  </g>
+  <circle cx="352" cy="398" r="64" fill="#04263e"/>
+  <circle cx="352" cy="398" r="58" fill="#f4c542"/>
+  <text x="352" y="418" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="800" font-size="54" fill="#04263e">A4</text>
+</svg>
