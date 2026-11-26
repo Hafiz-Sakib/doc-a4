@@ -12,6 +12,30 @@ const MARGIN_X = (PAGE_W - TEXT_WIDTH) / 2;
 const TOP_OFFSET = 124.8; // page top -> top of first image
 const GAP = 15.17; // \vspace{0.5cm} as it actually renders
 
+const SAFE_MARGIN = 48; // keep-clear margin (top & bottom) when images must shrink
+const PLACEHOLDER_H = PAGE_H * 0.22; // empty-slot box height in the preview
+
+// One layout used by BOTH the preview and the PDF so they always match.
+// Images are full text-width unless the pair is too tall for one page; then
+// both are scaled down together (aspect ratio kept) and centred so nothing
+// spills off the sheet.
+function computeLayout(r1, r2) {
+  const h1 = TEXT_WIDTH * r1;
+  const h2 = TEXT_WIDTH * r2;
+  if (TOP_OFFSET + h1 + GAP + h2 <= PAGE_H - SAFE_MARGIN) {
+    return { x: MARGIN_X, w: TEXT_WIDTH, top: TOP_OFFSET, h1, h2 };
+  }
+  const s = (PAGE_H - 2 * SAFE_MARGIN - GAP) / (h1 + h2);
+  const w = TEXT_WIDTH * s;
+  return {
+    x: (PAGE_W - w) / 2,
+    w,
+    top: SAFE_MARGIN,
+    h1: h1 * s,
+    h2: h2 * s,
+  };
+}
+
 const ACCEPT =
   ".jpg,.jpeg,.png,.heic,.heif,image/jpeg,image/png,image/heic,image/heif";
 
@@ -66,8 +90,8 @@ function Slot({ index, label, file, busy, onFile, onClear }) {
     <div className="flex-1 min-w-0">
       <motion.div
         onClick={() => !busy && inputRef.current.click()}
-        onMouseEnter={() => setHovering(true)}
-        onMouseLeave={() => setHovering(false)}
+        onPointerEnter={(e) => e.pointerType === "mouse" && setHovering(true)}
+        onPointerLeave={() => setHovering(false)}
         onDragOver={(e) => {
           e.preventDefault();
           if (!dragging) setDragging(true);
@@ -261,18 +285,25 @@ function ProofSheet({ img1, img2 }) {
   const [dims1, setDims1] = useState(null);
   const [dims2, setDims2] = useState(null);
 
-  const marginXPct = (MARGIN_X / PAGE_W) * 100;
-  const textWidthPct = (TEXT_WIDTH / PAGE_W) * 100;
-  const topPct = (TOP_OFFSET / PAGE_H) * 100;
+  const ph = PLACEHOLDER_H / TEXT_WIDTH;
+  const lay = computeLayout(
+    u1 && dims1 ? dims1.h / dims1.w : ph,
+    u2 && dims2 ? dims2.h / dims2.w : ph,
+  );
+  const marginXPct = (lay.x / PAGE_W) * 100;
+  const textWidthPct = (lay.w / PAGE_W) * 100;
+  const topPct = (lay.top / PAGE_H) * 100;
   const gapPct = (GAP / PAGE_H) * 100;
-
-  const h1Pct = dims1 ? ((TEXT_WIDTH * (dims1.h / dims1.w)) / PAGE_H) * 100 : 0;
-  const h2Pct = dims2 ? ((TEXT_WIDTH * (dims2.h / dims2.w)) / PAGE_H) * 100 : 0;
+  const h1Pct = (lay.h1 / PAGE_H) * 100;
+  const h2Pct = (lay.h2 / PAGE_H) * 100;
 
   return (
-    <div className="mx-auto" style={{ width: "58%", maxWidth: 220 }}>
+    <div
+      className="mx-auto"
+      style={{ width: "min(100%, 240px)" }}
+    >
       <div
-        className="relative bg-white shadow-[0_1px_2px_rgba(0,0,0,0.08),0_8px_24px_-8px_rgba(0,0,0,0.5)] border border-[var(--line)] rounded-sm"
+        className="relative overflow-hidden bg-white shadow-[0_1px_2px_rgba(0,0,0,0.08),0_8px_24px_-8px_rgba(0,0,0,0.5)] border border-[var(--line)] rounded-sm"
         style={{ aspectRatio: `${PAGE_W} / ${PAGE_H}` }}
       >
         <div
@@ -281,7 +312,7 @@ function ProofSheet({ img1, img2 }) {
             left: `${marginXPct}%`,
             width: `${textWidthPct}%`,
             top: `${topPct}%`,
-            height: u1 ? `${h1Pct}%` : "22%",
+            height: `${h1Pct}%`,
           }}
         >
           {u1 ? (
@@ -308,7 +339,7 @@ function ProofSheet({ img1, img2 }) {
             left: `${marginXPct}%`,
             width: `${textWidthPct}%`,
             top: `${topPct + h1Pct + gapPct}%`,
-            height: u2 ? `${h2Pct}%` : "22%",
+            height: `${h2Pct}%`,
           }}
         >
           {u2 ? (
@@ -367,9 +398,16 @@ export default function App() {
     const bytes = await file.arrayBuffer();
     const dims = await new Promise((resolve, reject) => {
       const img = new Image();
-      img.onload = () => resolve({ w: img.naturalWidth, h: img.naturalHeight });
-      img.onerror = reject;
-      img.src = URL.createObjectURL(file);
+      const objUrl = URL.createObjectURL(file);
+      img.onload = () => {
+        URL.revokeObjectURL(objUrl);
+        resolve({ w: img.naturalWidth, h: img.naturalHeight });
+      };
+      img.onerror = (err) => {
+        URL.revokeObjectURL(objUrl);
+        reject(err);
+      };
+      img.src = objUrl;
     });
     return { bytes, dims, type: file.type };
   }
@@ -397,23 +435,22 @@ export default function App() {
         embed(pdfDoc, b.bytes, b.type),
       ]);
 
-      const h1 = TEXT_WIDTH * (a.dims.h / a.dims.w);
-      const h2 = TEXT_WIDTH * (b.dims.h / b.dims.w);
+      const lay = computeLayout(a.dims.h / a.dims.w, b.dims.h / b.dims.w);
 
-      const y1 = PAGE_H - TOP_OFFSET - h1;
-      const y2 = y1 - GAP - h2;
+      const y1 = PAGE_H - lay.top - lay.h1;
+      const y2 = y1 - GAP - lay.h2;
 
       page.drawImage(emb1, {
-        x: MARGIN_X,
+        x: lay.x,
         y: y1,
-        width: TEXT_WIDTH,
-        height: h1,
+        width: lay.w,
+        height: lay.h1,
       });
       page.drawImage(emb2, {
-        x: MARGIN_X,
+        x: lay.x,
         y: y2,
-        width: TEXT_WIDTH,
-        height: h2,
+        width: lay.w,
+        height: lay.h2,
       });
 
       const pdfBytes = await pdfDoc.save();
@@ -436,8 +473,8 @@ export default function App() {
   const anyConverting = converting1 || converting2;
 
   return (
-    <div className="min-h-screen flex flex-col items-center px-4 py-10 sm:py-14">
-      <div className="w-full max-w-lg">
+    <div className="min-h-[100dvh] flex flex-col items-center px-3 min-[400px]:px-4 py-8 sm:py-14 pb-[max(2rem,env(safe-area-inset-bottom))]">
+      <div className="w-full max-w-lg md:max-w-2xl">
         <motion.div
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -447,7 +484,7 @@ export default function App() {
           <p className="font-mono text-xs tracking-[0.25em] text-[var(--gold)] uppercase mb-3">
             Proof Sheet
           </p>
-          <h1 className="font-display text-[var(--ink)] text-3xl sm:text-4xl uppercase">
+          <h1 className="font-display text-[var(--ink)] text-[1.75rem] leading-tight min-[400px]:text-3xl sm:text-4xl md:text-5xl uppercase">
             Assemble your figure page
           </h1>
           <p className="text-[var(--ink-soft)] text-sm mt-3 leading-relaxed">
@@ -458,7 +495,7 @@ export default function App() {
             </span>{" "}
             class output — and exported as a real PDF, entirely in your browser.
           </p>
-          <div className="flex items-center justify-center gap-2 mt-4">
+          <div className="flex flex-wrap items-center justify-center gap-2 mt-4">
             {["JPG", "PNG", "HEIC", "HEIF"].map((f) => (
               <span
                 key={f}
@@ -474,10 +511,10 @@ export default function App() {
           initial={{ opacity: 0, y: 20, scale: 0.98 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 0.5, delay: 0.1 }}
-          className="bg-[var(--paper-panel)] border border-[var(--line)] rounded-2xl p-5 sm:p-6 shadow-[0_16px_48px_rgba(0,0,0,0.35)]"
+          className="bg-[var(--paper-panel)] border border-[var(--line)] rounded-2xl p-4 min-[400px]:p-5 sm:p-6 md:p-8 shadow-[0_16px_48px_rgba(0,0,0,0.35)]"
         >
           {/* step indicator */}
-          <div className="flex items-center justify-center gap-3 mb-6 font-mono text-[10px] tracking-widest uppercase">
+          <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 mb-6 font-mono text-[10px] tracking-widest uppercase">
             <span
               className={
                 img1 ? "text-[var(--brass)]" : "text-[var(--ink-soft)]"
@@ -497,7 +534,7 @@ export default function App() {
             <span className="text-[var(--ink-soft)]">3 · Export</span>
           </div>
 
-          <div className="flex flex-col sm:flex-row gap-5">
+          <div className="flex flex-col sm:flex-row gap-4 sm:gap-5">
             <Slot
               index={1}
               label="Image 1"
@@ -516,7 +553,7 @@ export default function App() {
             />
           </div>
 
-          <div className="my-8 h-px bg-[var(--line)]" />
+          <div className="my-6 sm:my-8 h-px bg-[var(--line)]" />
 
           <ProofSheet img1={img1} img2={img2} />
 
@@ -542,7 +579,7 @@ export default function App() {
                 boxShadow: "0 6px 28px rgba(22,163,74,0.5)",
               }}
               whileTap={{ scale: busy || anyConverting ? 1 : 0.96 }}
-              className="font-mono text-xs tracking-widest uppercase bg-gradient-to-r from-[var(--brass-dark)] to-[var(--brass)] disabled:opacity-40 disabled:cursor-not-allowed text-white px-8 py-3.5 rounded-xl transition-colors"
+              className="font-mono text-xs tracking-widest uppercase bg-gradient-to-r from-[var(--brass-dark)] to-[var(--brass)] disabled:opacity-40 disabled:cursor-not-allowed text-white px-8 py-3.5 rounded-xl transition-colors w-full min-[400px]:w-auto"
             >
               {busy ? (
                 <span className="inline-flex items-center gap-2">

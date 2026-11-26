@@ -24,8 +24,13 @@ body {
     radial-gradient(ellipse 60% 50% at 80% 10%, rgba(22, 163, 74, 0.16) 0%, transparent 60%),
     linear-gradient(180deg, #001020 0%, #001b2a 55%, #001b2a 100%);
   min-height: 100vh;
+  min-height: 100dvh;
   color: var(--ink);
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
 }
+
+img { max-width: 100%; }
 
 .font-display {
   font-family: "Barlow Condensed", ui-serif, sans-serif;
