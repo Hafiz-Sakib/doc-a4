@@ -1,18 +1,46 @@
-@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Hind+Siliguri:wght@400;500;600;700&display=swap");
 @import "tailwindcss";
 
 :root {
-  /* mapped from FIFA World Cup 2026 theme onto app's existing tokens */
-  --paper: #001b2a;         /* bg */
-  --paper-panel: #07243a;   /* card */
+  /* DAY (default) */
+  color-scheme: light;
+  --paper: #eef3f7;         /* bg */
+  --paper-panel: #ffffff;   /* card */
+  --paper-panel-hi: #f1f6fa;
+  --ink: #0b2233;           /* text */
+  --ink-soft: #52667a;      /* text-sec */
+  --brass: #15803d;         /* green accent */
+  --brass-dark: #166534;
+  --gold: #a16207;          /* label accent (dark amber, readable on white) */
+  --line: rgba(21, 128, 61, 0.22);
+  --line-hi: rgba(21, 128, 61, 0.5);
+  --danger: #b42318;
+  --panel-shadow: 0 16px 48px rgba(11, 34, 51, 0.12);
+  --bg-glow-a: rgba(59, 130, 246, 0.14);
+  --bg-glow-b: rgba(22, 163, 74, 0.12);
+  --bg-top: #f7fafc;
+  --bg-bottom: #e6eef5;
+}
+
+/* NIGHT: the original FIFA World Cup 2026 palette */
+:root.dark {
+  color-scheme: dark;
+  --paper: #001b2a;
+  --paper-panel: #07243a;
   --paper-panel-hi: #0d3252;
-  --ink: #ffffff;           /* text */
-  --ink-soft: #9fb0c3;      /* text-sec */
-  --brass: #16a34a;         /* green accent */
+  --ink: #ffffff;
+  --ink-soft: #9fb0c3;
+  --brass: #16a34a;
   --brass-dark: #15803d;
   --gold: #f4c542;
   --line: rgba(22, 163, 74, 0.22);
   --line-hi: rgba(22, 163, 74, 0.5);
+  --danger: #ff8a7a;
+  --panel-shadow: 0 16px 48px rgba(0, 0, 0, 0.35);
+  --bg-glow-a: rgba(30, 58, 138, 0.3);
+  --bg-glow-b: rgba(22, 163, 74, 0.16);
+  --bg-top: #001020;
+  --bg-bottom: #001b2a;
 }
 
 * { box-sizing: border-box; }
@@ -20,9 +48,9 @@
 body {
   font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
   background:
-    radial-gradient(ellipse 70% 55% at 20% -5%, rgba(30, 58, 138, 0.3) 0%, transparent 65%),
-    radial-gradient(ellipse 60% 50% at 80% 10%, rgba(22, 163, 74, 0.16) 0%, transparent 60%),
-    linear-gradient(180deg, #001020 0%, #001b2a 55%, #001b2a 100%);
+    radial-gradient(ellipse 70% 55% at 20% -5%, var(--bg-glow-a) 0%, transparent 65%),
+    radial-gradient(ellipse 60% 50% at 80% 10%, var(--bg-glow-b) 0%, transparent 60%),
+    linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 55%, var(--bg-bottom) 100%);
   min-height: 100vh;
   min-height: 100dvh;
   color: var(--ink);
@@ -36,6 +64,10 @@ img { max-width: 100%; }
   font-family: "Barlow Condensed", ui-serif, sans-serif;
   font-weight: 800;
   letter-spacing: -0.01em;
+}
+
+.font-bangla {
+  font-family: "Hind Siliguri", "Noto Sans Bengali", "Kalpurush", "Nirmala UI", ui-sans-serif, sans-serif;
 }
 
 .font-mono {
@@ -59,4 +91,30 @@ img { max-width: 100%; }
   -webkit-text-fill-color: transparent;
   background-clip: text;
   animation: shimmer 3s linear infinite;
+}
+
+/* ---------- Day / night switch animation (idea from the motionBreaw reference) ---------- */
+/* Browsers with View Transitions: night grows out of the toggle, day shrinks back into it (values set in theme.js) */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-old(root) { z-index: 1; }
+::view-transition-new(root) { z-index: 2; }
+:root[data-theme-switch]::view-transition-old(root) { z-index: 2; }
+:root[data-theme-switch]::view-transition-new(root) { z-index: 1; }
+
+@property --vt-r { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@keyframes vt-hole { from { --vt-r: 0px; } to { --vt-r: var(--vt-reach); } }
+:root[data-theme-switch="to-dark"]::view-transition-old(root) {
+  -webkit-mask-image: radial-gradient(circle at var(--vt-x) var(--vt-y), transparent var(--vt-r), #000 calc(var(--vt-r) + 1.5px));
+  mask-image: radial-gradient(circle at var(--vt-x) var(--vt-y), transparent var(--vt-r), #000 calc(var(--vt-r) + 1.5px));
+  animation: vt-hole var(--vt-ms) var(--vt-ease) both;
+}
+@keyframes vt-close {
+  from { clip-path: circle(var(--vt-reach) at var(--vt-x) var(--vt-y)); }
+  to   { clip-path: circle(0px at var(--vt-x) var(--vt-y)); }
+}
+:root[data-theme-switch="to-light"]::view-transition-old(root) { animation: vt-close var(--vt-ms) var(--vt-ease) both; }
+
+/* Fallback: ease colours instead */
+.theme-fade, .theme-fade *, .theme-fade *::before, .theme-fade *::after {
+  transition: background-color 1s ease, color 1s ease, border-color 1s ease, fill 1s ease, stroke 1s ease, box-shadow 1s ease !important;
 }

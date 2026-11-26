@@ -2,6 +2,8 @@ import { useState, useRef, useMemo, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { PDFDocument } from "pdf-lib";
 import heic2any from "heic2any";
+import ThemeToggle from "./components/ThemeToggle";
+import InstallButton from "./components/InstallButton";
 
 // ---- Page geometry, measured directly off the reference LaTeX output ----
 // US Letter, default `article` class (no geometry package) — 612 x 792 pt.
@@ -473,7 +475,11 @@ export default function App() {
   const anyConverting = converting1 || converting2;
 
   return (
-    <div className="min-h-[100dvh] flex flex-col items-center px-3 min-[400px]:px-4 py-8 sm:py-14 pb-[max(2rem,env(safe-area-inset-bottom))]">
+    <div className="min-h-[100dvh] flex flex-col items-center px-3 min-[400px]:px-4 pt-16 sm:pt-20 pb-[max(2rem,env(safe-area-inset-bottom))]">
+      <div className="fixed z-20 flex items-center gap-2 top-[max(0.75rem,env(safe-area-inset-top))] right-[max(0.75rem,env(safe-area-inset-right))]">
+        <InstallButton />
+        <ThemeToggle />
+      </div>
       <div className="w-full max-w-lg md:max-w-2xl">
         <motion.div
           initial={{ opacity: 0, y: -20 }}
@@ -481,20 +487,19 @@ export default function App() {
           transition={{ duration: 0.5 }}
           className="text-center mb-8 sm:mb-10"
         >
-          <p className="font-mono text-xs tracking-[0.25em] text-[var(--gold)] uppercase mb-3">
-            Proof Sheet
-          </p>
-          <h1 className="font-display text-[var(--ink)] text-[1.75rem] leading-tight min-[400px]:text-3xl sm:text-4xl md:text-5xl uppercase">
-            Assemble your figure page
-          </h1>
-          <p className="text-[var(--ink-soft)] text-sm mt-3 leading-relaxed">
-            Drop two photos into the slots below. They're placed full width with
-            a 0.5&nbsp;cm gap, on a Letter page — matching the default LaTeX{" "}
-            <span className="font-mono text-xs text-[var(--brass)]">
-              article
-            </span>{" "}
-            class output — and exported as a real PDF, entirely in your browser.
-          </p>
+          <div lang="bn" className="font-bangla">
+            <p className="text-sm font-semibold text-[var(--gold)] mb-3">
+              এক পৃষ্ঠার PDF
+            </p>
+            <h1 className="text-[var(--ink)] text-[1.6rem] leading-[1.35] font-bold min-[400px]:text-[1.85rem] sm:text-4xl md:text-[2.6rem]">
+              আপনার NID, পাসপোর্ট ও লিগাল ডকুমেন্ট নিয়ে আসুন এক পৃষ্ঠায়
+            </h1>
+            <p className="text-[var(--ink-soft)] text-sm sm:text-base mt-3 leading-relaxed">
+              দুইটা ছবি দিন, দুই পাশই বসে যাবে একটাই পেজে। স্ক্যানারে পেজ বড় হওয়া
+              বা ২ পেজে ভেঙে যাওয়ার ঝামেলা নেই। সবকিছু আপনার ফোন বা কম্পিউটারেই
+              হয়, কিছু আপলোড হয় না।
+            </p>
+          </div>
           <div className="flex flex-wrap items-center justify-center gap-2 mt-4">
             {["JPG", "PNG", "HEIC", "HEIF"].map((f) => (
               <span
@@ -511,7 +516,7 @@ export default function App() {
           initial={{ opacity: 0, y: 20, scale: 0.98 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 0.5, delay: 0.1 }}
-          className="bg-[var(--paper-panel)] border border-[var(--line)] rounded-2xl p-4 min-[400px]:p-5 sm:p-6 md:p-8 shadow-[0_16px_48px_rgba(0,0,0,0.35)]"
+          className="bg-[var(--paper-panel)] border border-[var(--line)] rounded-2xl p-4 min-[400px]:p-5 sm:p-6 md:p-8 shadow-[var(--panel-shadow)]"
         >
           {/* step indicator */}
           <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 mb-6 font-mono text-[10px] tracking-widest uppercase">
@@ -563,7 +568,7 @@ export default function App() {
                 initial={{ opacity: 0, y: -6 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -6 }}
-                className="mt-6 text-sm text-center text-[#ff8a7a] bg-[#8a3324]/[0.15] border border-[#8a3324]/40 rounded-lg px-3 py-2"
+                className="mt-6 text-sm text-center text-[var(--danger)] bg-[var(--danger)]/10 border border-[var(--danger)]/40 rounded-lg px-3 py-2"
               >
                 {error}
               </motion.p>
