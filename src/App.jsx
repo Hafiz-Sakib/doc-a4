@@ -488,7 +488,7 @@ export default function App() {
 
   return (
     <div className="h-[100dvh] w-full overflow-y-auto overflow-x-hidden">
-      <div className="mx-auto flex h-full min-h-[32rem] w-full max-w-4xl flex-col px-3 pt-[max(0.5rem,env(safe-area-inset-top))] pb-[max(0.5rem,env(safe-area-inset-bottom))] sm:px-6">
+      <div className="mx-auto flex h-full min-h-[32rem] w-full max-w-4xl flex-col px-3 pt-[max(0.5rem,env(safe-area-inset-top))] pb-[max(0.25rem,env(safe-area-inset-bottom))] sm:px-6">
         {/* top bar: brand + install + theme */}
         <div className="flex h-10 shrink-0 items-center justify-between">
           <div className="flex items-center gap-2">
@@ -510,16 +510,12 @@ export default function App() {
           className="shrink-0 pb-2 pt-1 text-center sm:pb-3"
         >
           <div lang="bn" className="font-bangla">
-            <p className="mb-0.5 text-xs font-semibold text-[var(--gold)] sm:text-sm">
-              এক পৃষ্ঠার PDF
-            </p>
             <h1 className="hero-title font-bold text-[var(--ink)]">
               আপনার NID, পাসপোর্ট ও লিগাল ডকুমেন্ট নিয়ে আসুন এক পৃষ্ঠায়
             </h1>
             <p className="hero-sub mx-auto mt-1.5 max-w-2xl text-[var(--ink-soft)]">
-              দুইটা ছবি দিন, দুই পাশই বসে যাবে একটাই পেজে। স্ক্যানারে পেজ বড় হওয়া
-              বা ২ পেজে ভেঙে যাওয়ার ঝামেলা নেই। সবকিছু আপনার ফোন বা কম্পিউটারেই
-              হয়, কিছু আপলোড হয় না।
+              সামনে ও পেছনের ছবি দিন, এক ক্লিকেই দুই পাশ চলে আসবে একটি A4 পেজে।
+              সবকিছু আপনার ফোন বা কম্পিউটারেই হয়, কোনো ছবি Server এ আপলোড হয় না।
             </p>
           </div>
           <div className="hero-chips flex flex-wrap items-center justify-center gap-2 mt-2.5">
