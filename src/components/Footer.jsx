@@ -15,7 +15,7 @@ export default function Footer() {
         className="h-px w-full max-w-xs bg-gradient-to-r from-transparent via-[var(--line-hi)] to-transparent"
       />
 
-      <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 font-mono text-[10px] tracking-wide sm:text-[11px]">
+      <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 font-mono text-[12px] leading-[15px] tracking-wide sm:text-[13px] sm:leading-[16px]">
         <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--line-hi)] bg-[var(--paper-panel)] px-2.5 py-0.5 text-[var(--brass)]">
           <svg viewBox="0 0 24 24" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
             <rect x="4" y="11" width="16" height="10" rx="2" />
@@ -33,7 +33,7 @@ export default function Footer() {
             role="img"
             animate={{ scale: [1, 1.25, 1] }}
             transition={{ duration: 1.4, repeat: Infinity, ease: "easeInOut" }}
-            className="inline-block text-[12px] leading-none"
+            className="inline-block text-[14px] leading-none"
           >
             ❤️
           </motion.span>

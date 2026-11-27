@@ -515,7 +515,7 @@ export default function App() {
             </h1>
             <p className="hero-sub mx-auto mt-1.5 max-w-2xl text-[var(--ink-soft)]">
               সামনে ও পেছনের ছবি দিন, এক ক্লিকেই দুই পাশ চলে আসবে একটি A4 পেজে।
-              সবকিছু আপনার ফোন বা কম্পিউটারেই হয়, কোনো ছবি Server এ আপলোড হয় না।
+              সবকিছু আপনার ফোন বা কম্পিউটারেই হয়, কোনো ছবি সার্ভারে আপলোড হয় না।
             </p>
           </div>
           <div className="hero-chips flex flex-wrap items-center justify-center gap-2 mt-2.5">
