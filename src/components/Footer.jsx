@@ -15,7 +15,7 @@ export default function Footer() {
         className="h-px w-full max-w-xs bg-gradient-to-r from-transparent via-[var(--line-hi)] to-transparent"
       />
 
-      <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 font-mono text-[12px] leading-[15px] tracking-wide sm:text-[13px] sm:leading-[16px]">
+      <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 font-sans font-medium text-[12px] leading-[15px] tracking-normal sm:text-[13px] sm:leading-[16px]">
         <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--line-hi)] bg-[var(--paper-panel)] px-2.5 py-0.5 text-[var(--brass)]">
           <svg viewBox="0 0 24 24" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
             <rect x="4" y="11" width="16" height="10" rx="2" />
@@ -44,9 +44,11 @@ export default function Footer() {
             rel="noopener noreferrer"
             whileHover="hover"
             whileTap={{ scale: 0.96 }}
-            className="group relative inline-flex items-center gap-0.5 rounded font-semibold text-[var(--ink)] outline-none transition-colors hover:text-[var(--brass)] focus-visible:ring-2 focus-visible:ring-[var(--brass)]"
+            className="group relative inline-flex items-center gap-0.5 rounded font-bold text-[var(--brass)] outline-none transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-[var(--brass)]"
           >
-            Mohammad Hafizur Rahman Sakib
+            <span className="text-[var(--brass)]">
+              Mohammad Hafizur Rahman Sakib
+            </span>
             <motion.svg
               viewBox="0 0 24 24"
               className="h-2.5 w-2.5"
