@@ -1,52 +1,94 @@
-# A4 Maker — Two Images, One Page PDF
+<div align="center">
 
-> Drop two photos (NID front/back, passport pages, certificates, any ID-style scan) and get **one single-page PDF** with both images stacked neatly. Runs 100% in your browser — nothing is uploaded anywhere.
+<img src="public/favicon.svg" alt="A4 Maker icon" width="96" height="96" />
 
-**Live:** <https://a4-doc.vercel.app/> · **Repo:** <https://github.com/Hafiz-Sakib/doc-a4> · **Author:** <https://hsakib.vercel.app/>
+# A4 Maker
 
----
+### দুইটা ছবি, একটাই পেজ, একটাই PDF.
+**Two images. One page. One PDF.**
 
-## কেন বানানো হয়েছে (Why this exists)
+NID-এর সামনে-পেছন, পাসপোর্টের পেজ, সার্টিফিকেট — যা-ই হোক, দুইটা ছবি দিন আর পান **একটাই পেজের PDF**।
+সবকিছু চলে আপনার ব্রাউজারেই — কিছুই আপলোড হয় না।
 
-বাংলাদেশে এনআইডি বা পাসপোর্ট ফটোকপি/স্ক্যান করতে গেলে ক্যামেরা স্ক্যানার বা অন্য স্ক্যানার দিয়ে দুই পাশের ছবি যোগ করলে প্রায়ই পেজ অনেক বড় আসে, আর দুইটা ছবি একসাথে করতে গেলে সেটা **২ পেজে** ভেঙে যায়। এতে রেজোলিউশন নষ্ট হয়, প্রিন্ট খরচ বাড়ে, আর অনলাইন আবেদনে "এক পেজের PDF" দিতে সমস্যা হয়।
+<br />
 
-এই প্রজেক্টে দুইটা ইমেজ অ্যাড করলেই সেগুলো **একটাই পেজে** সুন্দরভাবে বসে যায় এবং একটা রিয়েল PDF হিসেবে ডাউনলোড হয়।
+[![Live Demo](https://img.shields.io/badge/Live-a4--doc.vercel.app-0ea5e9?style=for-the-badge&logo=vercel&logoColor=white)](https://a4-doc.vercel.app/)
+[![Repo](https://img.shields.io/badge/GitHub-doc--a4-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Hafiz-Sakib/doc-a4)
+[![Author](https://img.shields.io/badge/Author-hsakib.vercel.app-16a34a?style=for-the-badge)](https://hsakib.vercel.app/)
 
-**In English:** scanner apps and camera scanners often produce oversized pages, and putting two ID images together tends to spill onto a second page. This tool places both images on **one page** at a controlled size and exports a real PDF, so you keep the image resolution and avoid a second sheet.
+![React](https://img.shields.io/badge/React_19-20232a?style=flat-square&logo=react&logoColor=61dafb)
+![Vite](https://img.shields.io/badge/Vite-646cff?style=flat-square&logo=vite&logoColor=white)
+![Tailwind](https://img.shields.io/badge/Tailwind_v4-06b6d4?style=flat-square&logo=tailwindcss&logoColor=white)
+![Framer Motion](https://img.shields.io/badge/Framer_Motion-0055ff?style=flat-square&logo=framer&logoColor=white)
+![PWA](https://img.shields.io/badge/Installable-PWA-5a0fc8?style=flat-square&logo=pwa&logoColor=white)
+![Privacy](https://img.shields.io/badge/No_upload-100%25_private-22c55e?style=flat-square)
 
----
-
-## Features
-
-- **Two-slot upload** — click or drag & drop an image into each slot; replace or remove any time.
-- **Formats:** JPG / JPEG, PNG, and **HEIC / HEIF** (iPhone photos are converted to JPEG in the browser).
-- **Live proof-sheet preview** — a scaled page shows exactly where each image will land before you export.
-- **Always one page** — images are placed at full text width; if the pair is too tall for one page, both are scaled down together (aspect ratio kept) so nothing is cut off or pushed to a second page.
-- **Real PDF export** — built with `pdf-lib`; the original JPEG/PNG bytes are embedded, not re-compressed.
-- **Day / Night mode** — animated switch with a circular reveal that grows from the toggle; your choice is remembered.
-- **One screen, no scrolling** — the whole UI fits the viewport on PC, tablet and phone (see *Layout* below); safe-area aware on notched phones.
-- **App icon** — a custom A4-sheet + two-photos icon used for the favicon (SVG + ICO + PNG), Apple touch icon and the PWA icons (normal + maskable).
-- **Slim footer** — "Built with ❤️ by Mohammad Hafizur Rahman Sakib" credit (plus an on-device note on wider screens) linking to <https://hsakib.vercel.app/>.
-- **Installable PWA** — named **A4 Maker** on the home screen; an **ইনস্টল** button next to the day/night toggle installs it on your phone or desktop; works offline after the first visit.
-- **Bangla-first header** — the intro copy is in Bangla (Hind Siliguri font).
-- **Private** — no server, no upload, no tracking.
+</div>
 
 ---
 
-## How to use
+## 📑 Table of Contents
 
-1. Open the app.
-2. Add **Image 1** and **Image 2** (click a slot or drop a file on it).
-3. Check the **proof sheet** preview.
-4. Press **Export PDF** — `single_page_document.pdf` is downloaded.
-
-Tip: crop each side of the document tightly before adding it, so the images come out as large as possible on the page.
+- [কেন বানানো হয়েছে](#-কেন-বানানো-হয়েছে--why-this-exists)
+- [Features](#-features)
+- [কীভাবে ব্যবহার করবেন](#-কীভাবে-ব্যবহার-করবেন--how-to-use)
+- [Page Geometry](#-page-geometry)
+- [Responsive Layout](#-responsive-layout)
+- [Day / Night Mode](#-day--night-mode)
+- [PWA হিসেবে ইনস্টল](#-pwa-হিসেবে-ইনস্টল--install-as-an-app)
+- [Tech Stack](#-tech-stack)
+- [Project Structure](#-project-structure)
+- [Icons](#-icons)
+- [Getting Started](#-getting-started)
+- [Export কীভাবে কাজ করে](#-export-কীভাবে-কাজ-করে--how-the-export-works)
+- [Notes & Limitations](#-notes--limitations)
+- [Credits](#-credits)
 
 ---
 
-## Page geometry
+## 💡 কেন বানানো হয়েছে · Why this exists
 
-The layout was measured directly off a reference LaTeX document (default `article` class, no `geometry` package, one `\includegraphics[width=\textwidth]` per image with `\vspace{0.5cm}` between them).
+বাংলাদেশে এনআইডি বা পাসপোর্ট ফটোকপি/স্ক্যান করতে গেলে স্ক্যানার দিয়ে দুই পাশের ছবি যোগ করলে প্রায়ই পেজ অনেক বড় আসে, আর দুইটা ছবি একসাথে করতে গেলে সেটা **২ পেজে** ভেঙে যায়। এতে রেজোলিউশন নষ্ট হয়, প্রিন্ট খরচ বাড়ে, আর অনলাইন আবেদনে "এক পেজের PDF" দিতে সমস্যা হয়।
+
+**A4 Maker** দুইটা ছবি নিয়ে সেগুলোকে **একটাই পেজে** সুন্দরভাবে বসিয়ে দেয় এবং একটা রিয়েল PDF হিসেবে ডাউনলোড করার সুযোগ দেয়।
+
+> **In English:** Scanner apps often produce oversized pages, and putting two ID images together tends to spill onto a second page. This tool places both images on **one page** at a controlled size and exports a real PDF, so you keep the image resolution and avoid a second sheet.
+
+---
+
+## ✨ Features
+
+| | Feature | Details |
+| :-: | --- | --- |
+| 🖼️ | **Two-slot upload** | Click বা drag & drop করুন প্রতিটি slot-এ; যেকোনো সময় replace বা remove করা যায়। |
+| 📂 | **Formats** | JPG / JPEG, PNG, এবং **HEIC / HEIF** (iPhone-এর ছবি ব্রাউজারেই JPEG-এ convert হয়)। |
+| 👀 | **Live proof-sheet preview** | Export-এর আগেই দেখুন কোন ছবি পেজের কোথায় বসবে। |
+| 📄 | **Always one page** | ছবি পুরো text-width-এ বসে। দুইটা মিলে বেশি লম্বা হলে aspect ratio ঠিক রেখে দুটোকেই একসাথে ছোট করা হয়, কিছুই কাটা পড়ে না। |
+| 🧾 | **Real PDF export** | `pdf-lib` দিয়ে তৈরি; আসল JPEG/PNG bytes embed হয়, নতুন করে compress হয় না। |
+| 🌗 | **Day / Night mode** | Toggle থেকে circular reveal animation; আপনার পছন্দ মনে রাখে। |
+| 📱 | **One screen, no scrolling** | PC, tablet, phone — পুরো UI এক viewport-এ আঁটে; notched phone-এর safe-area মেনে চলে। |
+| 🎨 | **Custom app icon** | A4 শিট + দুইটা ছবির icon — favicon (SVG + ICO + PNG), Apple touch icon, PWA icon (normal + maskable)। |
+| 📲 | **Installable PWA** | Home screen-এ নাম **A4 Maker**; **ইনস্টল** বাটন; প্রথম visit-এর পর offline-এও চলে। |
+| 🇧🇩 | **Bangla-first header** | Intro copy বাংলায় (Hind Siliguri font)। |
+| 🔒 | **Private** | No server, no upload, no tracking. |
+| 💚 | **Slim footer** | "Built with ❤️ by Mohammad Hafizur Rahman Sakib" credit, <https://hsakib.vercel.app/>-এ link করা। |
+
+---
+
+## 🚀 কীভাবে ব্যবহার করবেন · How to use
+
+1. **App খুলুন** → <https://a4-doc.vercel.app/>
+2. **Image 1** আর **Image 2** যোগ করুন (slot-এ click করুন বা file drop করুন)।
+3. **Proof sheet** preview দেখে নিন।
+4. **Export PDF** চাপুন → `single_page_document.pdf` ডাউনলোড হবে।
+
+> 💡 **Tip:** ছবি যোগ করার আগে ডকুমেন্টের প্রতিটি পাশ ভালোভাবে crop করে নিন, তাহলে পেজে ছবি যতটা সম্ভব বড় আসবে।
+
+---
+
+## 📐 Page Geometry
+
+Layout মাপা হয়েছে একটি reference LaTeX document থেকে (default `article` class, কোনো `geometry` package নেই, প্রতি ছবির জন্য `\includegraphics[width=\textwidth]`, দুই ছবির মাঝে `\vspace{0.5cm}`)।
 
 | Property | Value |
 | --- | --- |
@@ -55,65 +97,103 @@ The layout was measured directly off a reference LaTeX document (default `articl
 | Left / right margin | 134.14 pt each (centred) |
 | Top offset | 124.8 pt |
 | Gap between images | 15.17 pt (`0.5cm` as LaTeX renders it) |
-| Shrink-to-fit margin | 48 pt top & bottom (only used when the pair is too tall) |
+| Shrink-to-fit margin | 48 pt top & bottom (only when the pair is too tall) |
 
-Image heights follow each image's own aspect ratio: `height = 343.72 × h / w`.
+প্রতিটি ছবির উচ্চতা তার নিজের aspect ratio অনুযায়ী হয়: `height = 343.72 × h / w`
 
-**Fit rule** (`computeLayout` in `src/App.jsx`): if `top + h1 + gap + h2` fits above the 48 pt bottom margin, the reference layout is used unchanged. Otherwise both images are scaled by the same factor so the pair fills the safe area, and are centred horizontally. The preview and the PDF use the same function, so they always match.
+<details>
+<summary><b>🧮 Fit rule (computeLayout)</b></summary>
 
-> Want true **A4** (595.28 × 841.89 pt) output? Change `PAGE_W` / `PAGE_H` (and the margins if you like) at the top of `src/App.jsx` — the rest derives from them.
+<br />
 
----
+`src/App.jsx`-এর `computeLayout`:
 
-## Layout (fits one screen)
+- যদি `top + h1 + gap + h2` নিচের 48 pt margin-এর উপরে আঁটে, তাহলে reference layout অপরিবর্তিত থাকে।
+- না আঁটলে দুই ছবিকেই **একই factor-এ** ছোট করা হয় যাতে জোড়াটা safe area ভরে ফেলে, এবং horizontally centre করা হয়।
+- Preview আর PDF **একই function** ব্যবহার করে, তাই দুটো সবসময় মিলে যায়।
 
-- `App.jsx` root is `100dvh` with a flex column: top bar → heading → panel (`flex-1 min-h-0`) → footer. Nothing is taller than the viewport.
-- **Wide screens (≥ 640 px):** the two upload slots are stacked on the left and the page preview sits on the right, mirroring how the images stack on the sheet.
-- **Phones:** the two slots sit side by side on top, the page preview fills the space below, and **Export PDF** is full width.
-- The preview sheet is sized with CSS container-query units (`cqh` / `cqw`), so it always takes the largest size that fits its cell while keeping the page ratio.
-- Heading text scales with both viewport width **and** height (`.hero-title`, `.hero-sub` in `index.css`); on short screens the format chips (< 800 px tall) and the sub-heading (< 640 px tall) are hidden to make room.
-- Only on very short windows (e.g. a phone in landscape, under ~512 px tall) does the page fall back to a normal scroll rather than crushing the UI. Adjust with `min-h-[32rem]` in `App.jsx`.
+</details>
 
----
+<details>
+<summary><b>📏 সত্যিকারের A4 চান?</b></summary>
 
-## Day / Night mode
+<br />
 
-- The toggle sits top-right. The page starts in **day mode**; only an explicit choice switches to night, and it is saved in `localStorage` (`a4-theme`).
-- A tiny inline script in `index.html` applies the saved theme **before first paint**, so there is no flash on reload.
-- Colours are CSS variables in `src/index.css`: `:root` is day, `:root.dark` is night (the original dark palette). `<meta name="theme-color">` follows the theme too.
-- **Switch animation** (idea from the *motionBreaw* portfolio): with the View Transitions API the new theme grows as a circle out of the toggle (to night) or shrinks back into it (to day). Duration **1300 ms**, easing `cubic-bezier(.5, .05, .25, 1)`; the knob, sun/moon glyph and stars glide on the same curve.
-- Fallbacks: browsers without View Transitions get a ~1 s colour cross-fade; users with `prefers-reduced-motion` get an instant switch.
+`src/App.jsx`-এর উপরে `PAGE_W` / `PAGE_H` বদলে দিন (**A4 = 595.28 × 841.89 pt**), দরকার হলে margin-ও। বাকি সবকিছু এগুলো থেকেই হিসাব হয়।
 
-Tune the timing in one place: `SWITCH_MS` in `src/theme.js`.
+</details>
 
 ---
 
-## Install as an app (PWA)
+## 🖥️ Responsive Layout
 
-- **Android / Chrome / Edge:** tap **ইনস্টল** (top-right, beside the theme toggle) and confirm. The app lands on your home screen / app list and opens full-screen.
-- **iPhone / iPad (Safari):** Apple has no install prompt, so the same button shows the steps: **Share → Add to Home Screen → Add**.
-- The button hides itself once the app is installed (or when the browser cannot install it).
-- **Offline:** `public/sw.js` caches the app shell and fonts on the first visit, so the app opens without internet. Pages are fetched fresh when online. Bump `VERSION` in `sw.js` to force devices to refresh their cache.
-- **Manifest** (`public/manifest.webmanifest`): name / short name **A4 Maker**, Bangla description, `standalone` display, normal + **maskable** icons (`maskable-192x192.png`, `maskable-512x512.png`) so Android crops the icon cleanly.
-- The service worker only registers in production builds (`npm run build` / `npm run preview`), not in `npm run dev`. PWA install needs HTTPS (Vercel provides it) or `localhost`.
+পুরো UI সবসময় এক screen-এ আঁটে।
+
+- `App.jsx`-এর root হলো `100dvh` flex column: top bar → heading → panel (`flex-1 min-h-0`) → footer। কোনো কিছুই viewport-এর চেয়ে লম্বা নয়।
+- **Wide screens (≥ 640 px):** দুইটা upload slot বাঁ দিকে stack করা, page preview ডান দিকে — ঠিক যেমন ছবিগুলো শিটে stack হয়।
+- **Phones:** দুইটা slot উপরে পাশাপাশি, নিচের জায়গায় page preview, আর **Export PDF** পুরো প্রস্থে।
+- Preview sheet-এর size CSS container-query unit (`cqh` / `cqw`) দিয়ে, তাই page ratio ঠিক রেখে সবচেয়ে বড় যে size আঁটে সেটাই নেয়।
+- Heading-এর text viewport-এর width **ও** height দুটো অনুযায়ীই scale করে (`index.css`-এ `.hero-title`, `.hero-sub`)। ছোট screen-এ জায়গা বাঁচাতে format chip (উচ্চতা < 800 px) আর sub-heading (উচ্চতা < 640 px) লুকিয়ে যায়।
+- শুধু খুব ছোট window-তে (যেমন landscape phone, ~512 px-এর কম) UI চেপে না দিয়ে normal scroll-এ ফিরে যায়। `App.jsx`-এর `min-h-[32rem]` দিয়ে বদলানো যায়।
 
 ---
 
-## Tech stack
+## 🌗 Day / Night Mode
+
+- Toggle থাকে উপরে ডানে। Page শুরু হয় **day mode**-এ; আপনি নিজে বদলালে তবেই night হয়, আর পছন্দটা `localStorage`-এ (`a4-theme`) সেভ থাকে।
+- `index.html`-এর ছোট inline script **প্রথম paint-এর আগেই** saved theme বসিয়ে দেয়, তাই reload-এ কোনো flash হয় না।
+- Colour গুলো `src/index.css`-এ CSS variable: `:root` = day, `:root.dark` = night। `<meta name="theme-color">`-ও theme-এর সাথে বদলায়।
+
+### 🎬 Switch animation
+
+*motionBrew* portfolio-র idea থেকে নেওয়া। View Transitions API দিয়ে নতুন theme toggle থেকে একটা বৃত্তের মতো বড় হয় (night-এ যেতে) বা toggle-এ ফিরে সংকুচিত হয় (day-তে ফিরতে)।
+
+| Setting | Value |
+| --- | --- |
+| Duration | **1300 ms** |
+| Easing | `cubic-bezier(.5, .05, .25, 1)` |
+| Synced elements | knob, sun/moon glyph, stars (একই curve-এ) |
+
+**Fallbacks**
+
+| Situation | Behaviour |
+| --- | --- |
+| View Transitions নেই | ~1 s colour cross-fade |
+| `prefers-reduced-motion` | Instant switch |
+
+> ⏱️ Timing বদলাতে চাইলে একটাই জায়গা: `src/theme.js`-এর `SWITCH_MS`।
+
+---
+
+## 📲 PWA হিসেবে ইনস্টল · Install as an app
+
+| Platform | How |
+| --- | --- |
+| **Android / Chrome / Edge** | উপরে ডানে theme toggle-এর পাশে **ইনস্টল** চাপুন এবং confirm করুন। App home screen / app list-এ যাবে, full-screen-এ খুলবে। |
+| **iPhone / iPad (Safari)** | Apple-এর install prompt নেই, তাই একই বাটন ধাপ দেখায়: **Share → Add to Home Screen → Add** |
+
+- App ইনস্টল হয়ে গেলে (বা browser install করতে না পারলে) বাটন নিজেই লুকিয়ে যায়।
+- **Offline:** `public/sw.js` প্রথম visit-এ app shell আর font cache করে, তাই internet ছাড়াও app খোলে। Online থাকলে page fresh আসে। Device-এ cache refresh করাতে চাইলে `sw.js`-এর `VERSION` বাড়ান।
+- **Manifest** (`public/manifest.webmanifest`): name / short name **A4 Maker**, বাংলা description, `standalone` display, normal + **maskable** icon (`maskable-192x192.png`, `maskable-512x512.png`) যাতে Android icon সুন্দরভাবে crop করে।
+- Service worker শুধু production build-এ (`npm run build` / `npm run preview`) register হয়, `npm run dev`-এ নয়। PWA install-এর জন্য HTTPS (Vercel দেয়) বা `localhost` লাগে।
+
+---
+
+## 🧰 Tech Stack
 
 | Purpose | Library |
 | --- | --- |
-| UI | React 19 |
-| Build tool | Vite |
-| Styling | Tailwind CSS v4 (`@tailwindcss/vite`) + CSS variables |
-| Animation | Framer Motion |
-| PDF generation | `pdf-lib` |
-| HEIC/HEIF → JPEG | `heic2any` |
-| Lint | oxlint |
+| UI | **React 19** |
+| Build tool | **Vite** |
+| Styling | **Tailwind CSS v4** (`@tailwindcss/vite`) + CSS variables |
+| Animation | **Framer Motion** |
+| PDF generation | **`pdf-lib`** |
+| HEIC/HEIF → JPEG | **`heic2any`** |
+| Lint | **oxlint** |
 
 ---
 
-## Project structure
+## 🗂️ Project Structure
 
 ```
 doc-a4/
@@ -136,18 +216,18 @@ doc-a4/
 
 ---
 
-## Icons
+## 🎨 Icons
 
-All icons come from one design (navy→green gradient, white A4 sheet with two photo frames, gold "A4" badge).
+সব icon একই design থেকে: navy → green gradient, সাদা A4 শিটে দুইটা photo frame, আর সোনালি "A4" badge।
 
-- `public/favicon.svg` is hand-written SVG; the PNG/ICO files are produced by `python3 scripts/generate-icons.py`.
-- `android-chrome-*` are the regular PWA icons, `maskable-*` have extra padding so Android's circle/squircle crop never cuts the artwork, `apple-touch-icon.png` is for iOS.
+- `public/favicon.svg` হাতে লেখা SVG; PNG/ICO ফাইলগুলো তৈরি হয় `python3 scripts/generate-icons.py` দিয়ে।
+- `android-chrome-*` হলো regular PWA icon, `maskable-*`-এ বাড়তি padding আছে যাতে Android-এর circle/squircle crop-এ artwork না কাটে, আর `apple-touch-icon.png` iOS-এর জন্য।
 
 ---
 
-## Getting started
+## 🏁 Getting Started
 
-Requires Node.js 18+.
+> Requires **Node.js 18+**
 
 ```bash
 git clone https://github.com/Hafiz-Sakib/doc-a4.git
@@ -158,37 +238,55 @@ npm run dev        # http://localhost:5173
 
 | Script | What it does |
 | --- | --- |
-| `npm run dev` | Start the dev server |
-| `npm run build` | Production build into `dist/` |
-| `npm run preview` | Serve the production build locally |
-| `npm run lint` | Run oxlint |
+| `npm run dev` | Dev server চালু করে |
+| `npm run build` | `dist/`-এ production build |
+| `npm run preview` | Production build locally চালায় |
+| `npm run lint` | oxlint চালায় |
 
-### Deploy
+### ☁️ Deploy
 
-It is a static site — deploy `dist/` anywhere (Vercel, Netlify, GitHub Pages). On Vercel: import the repo, framework preset **Vite**, build command `npm run build`, output directory `dist`.
+এটা একটা static site — `dist/` যেকোনো জায়গায় deploy করা যায় (Vercel, Netlify, GitHub Pages)।
 
----
-
-## How the export works
-
-1. Each file is read as bytes and measured (`naturalWidth` / `naturalHeight`).
-2. HEIC/HEIF files were already converted to JPEG when added, so every image is JPG or PNG at export time.
-3. `computeLayout()` returns the x position, width, top offset and both heights.
-4. `pdf-lib` creates a 612 × 792 pt page, embeds both images (`embedJpg` / `embedPng`) and draws them at the computed positions.
-5. The PDF is saved to a Blob and downloaded through a temporary link — all in the browser.
+**Vercel-এ:** repo import করুন → framework preset **Vite** → build command `npm run build` → output directory `dist`।
 
 ---
 
-## Notes & limitations
+## ⚙️ Export কীভাবে কাজ করে · How the export works
 
-- Exactly **two** images per page, by design.
-- Accepted inputs are JPG, PNG, HEIC and HEIF. Other formats (WebP, TIFF, PDF) are not supported.
-- HEIC conversion happens locally and can take a moment for large photos; the slot shows a spinner meanwhile.
-- Very large photos make larger PDFs, because the original image data is embedded as-is.
-- Print at **100% / "actual size"** if you need the physical size to match the preview.
+```text
+ ① Read bytes + measure  →  ② HEIC already → JPEG  →  ③ computeLayout()
+                                                              │
+ ⑤ Blob → temp link → download  ←  ④ pdf-lib: 612×792 page, embed & draw
+```
+
+1. প্রতিটি ফাইল bytes হিসেবে পড়া হয় এবং মাপা হয় (`naturalWidth` / `naturalHeight`)।
+2. HEIC/HEIF ফাইল যোগ করার সময়ই JPEG-এ convert হয়ে গেছে, তাই export-এর সময় সব ছবি JPG বা PNG।
+3. `computeLayout()` x position, width, top offset আর দুই ছবির উচ্চতা ফেরত দেয়।
+4. `pdf-lib` একটা 612 × 792 pt page বানায়, দুই ছবি embed করে (`embedJpg` / `embedPng`) এবং হিসাব করা জায়গায় আঁকে।
+5. PDF একটা Blob-এ save হয় এবং temporary link দিয়ে download হয় — সবকিছু browser-এই।
 
 ---
 
-## Credits
+## ⚠️ Notes & Limitations
 
-Built by [Mohammad Hafizur Rahman Sakib](https://hsakib.vercel.app/). The day/night switching animation and timing, and the footer idea, are adapted from the motionBrew portfolio project.
+- ডিজাইনের কারণেই ঠিক **দুইটা** ছবি প্রতি পেজে।
+- শুধু JPG, PNG, HEIC, HEIF চলে। অন্য format (WebP, TIFF, PDF) supported নয়।
+- HEIC convert locally হয় এবং বড় ছবিতে একটু সময় লাগতে পারে; তখন slot-এ spinner দেখায়।
+- খুব বড় ছবি দিলে PDF-ও বড় হয়, কারণ আসল image data যেমন আছে তেমনই embed হয়।
+- Physical size preview-এর সাথে মেলাতে চাইলে **100% / "actual size"**-এ print করুন।
+
+---
+
+## 🙌 Credits
+
+Built with ❤️ by [**Mohammad Hafizur Rahman Sakib**](https://hsakib.vercel.app/).
+
+Day/night switching animation, timing এবং footer idea [*motionBrew*](https://hsakib.vercel.app/) portfolio project থেকে adapted।
+
+<div align="center">
+
+<br />
+
+**⭐ কাজে লাগলে repo-তে একটা star দিয়ে যান!**
+
+</div>
